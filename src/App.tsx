@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Target, Video, FileText, Copy, Zap, DollarSign, Clock, AlertTriangle, ShieldAlert } from 'lucide-react';
-// @ts-expect-error: Logic relies on external file presence
 import { TrappedRing } from './TrappedRing'; 
 import brandData from './brandConfig.json'; 
 
