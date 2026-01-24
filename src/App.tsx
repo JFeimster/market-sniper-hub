@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Target, Video, FileText, Copy, Zap, DollarSign, Clock, AlertTriangle, ShieldAlert } from 'lucide-react';
 
 const ContentGenerator = () => {
@@ -213,22 +213,19 @@ const ContentGenerator = () => {
                   <span className="bg-slate-900 text-slate-400 text-xs font-mono py-1 px-2 rounded border border-slate-700">
                     OPTION {index + 1}
                   </span>
-                  {activeFormat === 'video' && (
-                    <span className="text-emerald-400 text-xs font-bold uppercase tracking-wide">
-                       High Velocity Hook
-                    </span>
-                  )}
-                  {activeFormat === 'blog' && (
-                    <span className="text-emerald-400 text-xs font-bold uppercase tracking-wide">
-                       SEO Hijack Title
-                    </span>
+                  {activeFormat === 'video' ? (
+                    <span className="text-emerald-400 text-xs font-bold uppercase tracking-wide">High Velocity Hook</span>
+                  ) : (
+                    <span className="text-emerald-400 text-xs font-bold uppercase tracking-wide">SEO Hijack Title</span>
                   )}
                 </div>
                 <button 
                   onClick={() => {
+                    const videoItem = item as { hook: string; script: string; cta: string };
+                    const blogItem = item as { title: string; angle: string; outline: string };
                     const text = activeFormat === 'video' 
-                      ? `${(item as any).hook}\n\n${(item as any).script}\n\nCTA: ${(item as any).cta}`
-                      : `${(item as any).title}\n\nAngle: ${(item as any).angle}\n\nOutline:\n${(item as any).outline}`;
+                      ? `${videoItem.hook}\n\n${videoItem.script}\n\nCTA: ${videoItem.cta}`
+                      : `${blogItem.title}\n\nAngle: ${blogItem.angle}\n\nOutline:\n${blogItem.outline}`;
                     navigator.clipboard.writeText(text);
                   }}
                   className="text-slate-500 hover:text-white transition-colors p-2 hover:bg-slate-700 rounded-md"
@@ -241,29 +238,29 @@ const ContentGenerator = () => {
               {activeFormat === 'video' ? (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-lg font-bold text-white mb-2 leading-tight">"{item.hook}"</h3>
+                    <h3 className="text-lg font-bold text-white mb-2 leading-tight">"{(item as { hook: string }).hook}"</h3>
                     <p className="text-slate-400 text-sm italic">The "Stop the Scroll" moment.</p>
                   </div>
                   <div className="bg-slate-900/50 p-4 rounded border-l-2 border-emerald-500">
-                    <p className="text-slate-300 leading-relaxed font-mono text-sm">{item.script}</p>
+                    <p className="text-slate-300 leading-relaxed font-mono text-sm">{(item as { script: string }).script}</p>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-emerald-400 font-bold">
                     <span className="uppercase text-xs text-slate-500">CTA:</span>
-                    {item.cta}
+                    {(item as { cta: string }).cta}
                   </div>
                 </div>
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                    <h3 className="text-xl font-bold text-white mb-2">{(item as { title: string }).title}</h3>
                     <div className="flex items-center gap-2 text-sm text-yellow-400 mb-4">
                       <AlertTriangle className="w-4 h-4" />
-                      <span>Angle: {item.angle}</span>
+                      <span>Angle: {(item as { angle: string }).angle}</span>
                     </div>
                   </div>
                   <div className="bg-slate-900/50 p-4 rounded border-l-2 border-blue-500">
                     <span className="uppercase text-xs text-slate-500 font-bold block mb-2">Content Outline:</span>
-                    <pre className="text-slate-300 font-mono text-sm whitespace-pre-wrap font-sans">{item.outline}</pre>
+                    <pre className="text-slate-300 font-mono text-sm whitespace-pre-wrap font-sans">{(item as { outline: string }).outline}</pre>
                   </div>
                 </div>
               )}
