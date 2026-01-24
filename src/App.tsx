@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Target, Copy, Zap, DollarSign, Clock, AlertTriangle, ChevronRight, Lock } from 'lucide-react';
 import { TrappedRing } from './TrappedRing';
+import { LeadCaptureModal } from './LeadCaptureModal';
 import brandData from './brandConfig.json';
 
 // --- TYPE DEFINITIONS ---
@@ -11,6 +12,7 @@ interface AvatarDef { id: string; name: string; role: string; pain: string; icon
 const App = () => {
   const [activeAvatar, setActiveAvatar] = useState('steve');
   const [activeFormat, setActiveFormat] = useState('video');
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [urlParams] = useState(new URLSearchParams(window.location.search));
 
   const mode = urlParams.get('mode') || 'public';
@@ -61,7 +63,7 @@ const App = () => {
           </header>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Sidebar: Avatar Select */}
+            {/* Sidebar */}
             <div className="lg:col-span-4 space-y-4">
               <h2 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Select Target Profile</h2>
               {Object.values(avatars).map((avatar) => (
@@ -81,9 +83,8 @@ const App = () => {
               ))}
             </div>
 
-            {/* Main Content Area */}
+            {/* Main Content */}
             <div className="lg:col-span-8 space-y-6">
-              {/* Format Toggles */}
               <div className="flex p-1 bg-[#1e293b] rounded-lg border border-gray-800 w-fit">
                 {['video', 'blog'].map((fmt) => (
                   <button
@@ -96,7 +97,6 @@ const App = () => {
                 ))}
               </div>
 
-              {/* Cards */}
               <div className="grid gap-6">
                 {currentContent.map((item, index) => (
                   <div key={index} className="bg-[#1e293b]/80 backdrop-blur border border-gray-700/50 rounded-xl p-6 relative overflow-hidden group hover:border-emerald-500/50 transition-colors">
@@ -105,11 +105,7 @@ const App = () => {
                         <Copy className="w-4 h-4" />
                       </button>
                     </div>
-                    
-                    <div className="mb-4">
-                      <span className="text-emerald-500 text-xs font-bold font-mono uppercase tracking-widest">Variant {String(index + 1).padStart(2, '0')}</span>
-                    </div>
-
+                    <div className="mb-4"><span className="text-emerald-500 text-xs font-bold font-mono uppercase tracking-widest">Variant {String(index + 1).padStart(2, '0')}</span></div>
                     {activeFormat === 'video' ? (
                       <div className="space-y-4">
                         <h3 className="text-xl font-bold text-white leading-tight">"{item.hook}"</h3>
@@ -133,7 +129,7 @@ const App = () => {
     );
   }
 
-  // --- RENDER: PUBLIC SNIPER PAGE (The Lead Magnet) ---
+  // --- RENDER: PUBLIC SNIPER PAGE ---
   return (
     <div className="min-h-screen bg-[#0b0f19] text-white font-sans overflow-x-hidden selection:bg-emerald-500/30 relative">
       <div className="scanline" />
@@ -147,7 +143,11 @@ const App = () => {
           </div>
           <div className="flex items-center gap-4">
             <span className="hidden md:block text-xs font-mono text-gray-500 uppercase tracking-widest">System: Operational</span>
-            <button style={{ backgroundColor: config.themeColor }} className="px-5 py-2 rounded font-bold text-brand-dark text-sm hover:brightness-110 transition shadow-[0_0_15px_rgba(72,187,120,0.3)]">
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              style={{ backgroundColor: config.themeColor }} 
+              className="px-5 py-2 rounded font-bold text-brand-dark text-sm hover:brightness-110 transition shadow-[0_0_15px_rgba(72,187,120,0.3)]"
+            >
               API Sync
             </button>
           </div>
@@ -156,9 +156,7 @@ const App = () => {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 px-4 min-h-screen flex flex-col justify-center items-center">
-        {/* Glow Effect */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-8">
           <div className="inline-flex items-center gap-2 py-1 px-3 rounded bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
             <Lock className="w-3 h-3" /> Protocol Active: {config.avatar}
@@ -179,10 +177,11 @@ const App = () => {
               <div className="text-left space-y-6">
                 <div>
                     <h3 className="text-gray-400 text-xs font-mono uppercase tracking-widest mb-1">Status</h3>
-                    <p className="text-red-400 font-bold flex items-center gap-2"><div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" /> CAPITAL FROZEN IN RESERVE</p>
+                    <div className="text-red-400 font-bold flex items-center gap-2"><div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" /> CAPITAL FROZEN IN RESERVE</div>
                 </div>
                 
                 <button 
+                  onClick={() => setIsModalOpen(true)}
                   style={{ backgroundColor: config.themeColor }} 
                   className="w-full md:w-auto px-8 py-4 rounded-xl font-black text-xl text-[#0b0f19] transition transform hover:scale-105 shadow-[0_0_20px_rgba(72,187,120,0.4)] flex items-center justify-center gap-2"
                 >
@@ -194,6 +193,14 @@ const App = () => {
           </div>
         </div>
       </section>
+
+      {/* LEAD CAPTURE MODAL */}
+      <LeadCaptureModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        trappedAmount={25000} 
+        brandContext={variant} 
+      />
     </div>
   );
 };
