@@ -1,3 +1,52 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* MARKET SNIPER THEME ENGINE */
+:root {
+  --brand-dark: #0b0f19;
+  --brand-card: #1e293b;
+  --neon-green: #48bb78;
+  --neon-blue: #3b82f6;
+}
+
+body {
+  background-color: var(--brand-dark);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Background Grid Pattern */
+.bg-grid-pattern {
+  background-image: radial-gradient(#1e293b 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* CRT Scanline Effect */
+.scanline {
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(72, 187, 120, 0) 0%, rgba(72, 187, 120, 0.05) 50%, rgba(72, 187, 120, 0) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+  z-index: 10;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Neon Glow Utilities */
+.text-glow {
+  text-shadow: 0 0 20px rgba(72, 187, 120, 0.5);
+}
+
+.box-glow {
+  box-shadow: 0 0 40px rgba(72, 187, 120, 0.1);
+}
