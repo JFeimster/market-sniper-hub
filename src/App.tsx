@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Target, Video, FileText, Copy, RefreshCw, Zap, DollarSign, Clock, AlertTriangle, ShieldAlert } from 'lucide-react';
+import { Target, Video, FileText, Copy, Zap, DollarSign, Clock, AlertTriangle, ShieldAlert } from 'lucide-react';
 
 const ContentGenerator = () => {
   const [activeAvatar, setActiveAvatar] = useState('steve');
@@ -137,7 +137,7 @@ const ContentGenerator = () => {
     }
   };
 
-  const currentContent = contentDatabase[activeAvatar][activeFormat];
+  const currentContent = contentDatabase[activeAvatar as keyof typeof contentDatabase][activeFormat as keyof typeof contentDatabase[keyof typeof contentDatabase]];
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 font-sans p-4 md:p-8">
@@ -227,8 +227,8 @@ const ContentGenerator = () => {
                 <button 
                   onClick={() => {
                     const text = activeFormat === 'video' 
-                      ? `${item.hook}\n\n${item.script}\n\nCTA: ${item.cta}`
-                      : `${item.title}\n\nAngle: ${item.angle}\n\nOutline:\n${item.outline}`;
+                      ? `${(item as any).hook}\n\n${(item as any).script}\n\nCTA: ${(item as any).cta}`
+                      : `${(item as any).title}\n\nAngle: ${(item as any).angle}\n\nOutline:\n${(item as any).outline}`;
                     navigator.clipboard.writeText(text);
                   }}
                   className="text-slate-500 hover:text-white transition-colors p-2 hover:bg-slate-700 rounded-md"
