@@ -1,0 +1,32 @@
+{
+  "onramp": {
+    "brandName": "OnRamp Funds",
+    "themeColor": "#48bb78",
+    "heroH1": "Stop the DD+7 Trap, [NAME].",
+    "subHeadline": "Amazon is holding your payout for 14+ days. We wire it in 4 hours.",
+    "ctaText": "Unlock My $[AMOUNT] Now",
+    "calculatorMode": "payout_unlocker",
+    "notionDb": "ONRAMP_LEADS_ID",
+    "avatar": "Stockout Steve"
+  },
+  "8fig-alt": {
+    "brandName": "8fig Alternative Hub",
+    "themeColor": "#3b82f6",
+    "heroH1": "Equity-Free Batch Funding for Growth.",
+    "subHeadline": "Stop stressing over supply chain complexity. Get AI-driven forecasting and funding.",
+    "ctaText": "Get Growth Capital",
+    "calculatorMode": "opportunity_cost",
+    "notionDb": "8FIG_COMP_LEADS_ID",
+    "avatar": "Arbitrage Annie"
+  },
+  "payability-alt": {
+    "brandName": "Fee Sniper",
+    "themeColor": "#ef4444",
+    "heroH1": "Tired of the 2% Daily Payout Fee?",
+    "subHeadline": "Payability takes a cut of every sale. We don't. Keep 100% of your margin.",
+    "ctaText": "Save My Fees",
+    "calculatorMode": "fee_comparison",
+    "notionDb": "FEE_SNIPER_LEADS_ID",
+    "avatar": "Logistic Larry"
+  }
+}
